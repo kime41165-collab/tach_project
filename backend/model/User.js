@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const bcrypt = require('bcrypt');
 
 const userSchema = new mongoose.Schema({
     username:{
@@ -24,7 +25,12 @@ const userSchema = new mongoose.Schema({
 }
 );
 
-//createdAt, updatedAt
+//before create user encript
+userSchema.pre('save',async function(){
+    this.password = await bcrypt.hash(this.password,12);
+});
+
+//createdAt, updatedAt 
 // 5. Create and export the User model
 const User = mongoose.model('User', userSchema);
 

@@ -1,6 +1,29 @@
 //userController.js
 const User = require("../model/User");
 
+const createUser = async(req,res) => {
+  try{
+    let {username,email,password,role} = req.body;
+    if(!username || !email || !password || !role){
+      return res.status(500).json({
+        message: 'all field are require'
+      })
+    }
+    const user = await User.create({username,email,password,role})
+    return res.status(201).json({
+      status: 'success',
+      data: {
+        user
+      }
+    })
+  }catch(err){
+    return res.status(500).json({
+      status: 'fail',
+      meassage: err.meassage
+    })
+  }
+};
+
 //find all users
 const getAllUsers = async (req, res) => {
   try {
@@ -55,4 +78,4 @@ const updateUser = async (req, res) => {
 };
 
 
-module.exports = { getAllUsers, findUserById,updateUser };
+module.exports = { getAllUsers, findUserById,updateUser, createUser };

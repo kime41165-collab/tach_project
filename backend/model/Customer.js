@@ -22,6 +22,6 @@ const customerSchema = new mongoose.Schema({
     timestamps: true
 })
 
-const Customer = mongoose.model('customer',customerSchema)
+const Customer = mongoose.model('Customer',customerSchema)
 
 module.exports = Customer

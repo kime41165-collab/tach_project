@@ -1,6 +1,4 @@
 const Supplier = require("../model/Supplier");
-const express = require("express");
-const router = express.Router();
 
 //get all
 const getAllSupplier = async (req, res) => {
@@ -98,3 +96,5 @@ const deleteSupplier = async(req,res) =>{
         })
     }
 }
+
+module.exports = {getAllSupplier,createSupplier,updateSupplier,deleteSupplier}
